@@ -8,11 +8,11 @@ export const nav = [
   { label: 'Photos', href: '#photos' },
   { label: 'Notes', href: '#notes' },
   { label: 'Code', href: '#code' },
+  { label: 'Speaking', href: '/speaking/' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const links = {
-  email: 'mailto:hello@rahhalesta.com',
   linkedin: 'https://www.linkedin.com/in/ibrahim-rahhal',
   github: 'https://github.com/IbrahimRahhal',
   npm: 'https://www.npmjs.com/~ibrahim.rahhal',
@@ -23,8 +23,7 @@ export const hero = {
   eyebrow: 'Founding engineer · Corgea (YC) · Amman, Jordan',
   name: 'Ibrahim Rahhal.',
   emphasis: 'Rahhal.',
-  line: 'I spent seven years shipping the journals 2.5 million scientists read every morning, then ran the team that built them. Now I build AI that hacks for the good guys.',
-  also: 'Also: SpeakLens, Open Mate, Leasifier and Nomad Quest on the side, co-host of Bit wa Byte, and the one with the camera.',
+  line: 'I shipped the journals 2.5 million scientists read every morning, then ran the team that built them. Now I build AI that hacks for the good guys.',
   primary: { label: 'See the work', href: '#now' },
   secondary: { label: 'Résumé', href: '/resume.pdf' },
 };
@@ -32,43 +31,55 @@ export const hero = {
 export const marquee = ['Corgea', 'Y Combinator', 'Wiley', 'Science.org', 'PNAS', 'SpeakLens', 'Open Mate', 'Leasifier', 'Nomad Quest', 'Bit wa Byte', 'University of Jordan'];
 
 export const now = {
-  numeral: '01',
-  eyebrow: 'NOW · 2024 →',
-  heading: 'Hundreds of attack agents, shipped on launch day.',
-  emphasis: 'shipped',
-  lead: 'Corgea is a YC-backed AppSec platform. Its AI Pentest sends hundreds of agents to map an app, attack it in parallel and write an auditor-ready report in hours rather than days. I\'m a founding engineer there. I built the pentester and demoed it in the launch video.',
-  shot: { src: '/shots/pentest-agents.webp', url: 'Corgea Pentest Agents · live run', href: 'https://corgea.com/products/ai-pentest', align: 'top' },
-  video: {
-    id: 'wzvUiEr8I2c',
-    title: 'Introducing AI Pentesting',
-    eyebrow: 'LAUNCH VIDEO',
-    heading: 'Introducing AI Pentesting.',
-    emphasis: 'Pentesting.',
-    text: 'The launch demo. I walk through one pentest from reconnaissance to the finished report.',
-    href: 'https://www.youtube.com/watch?v=wzvUiEr8I2c',
-  },
-  stats: [
-    { value: '7h', label: 'for a full pentest, not 7 days' },
-    { value: 'YC', label: 'backed' },
-    { value: 'IDC', label: 'Innovator, autonomous pentesting' },
+  heading: 'Founding engineer at\u00a0Corgea',
+  lead: "Corgea is an AI cybersecurity startup that finds and fixes security problems in code. These are the products I've built and maintained there.",
+  products: ['AI SAST', 'AI Pentest', 'Dependency Scanning', 'Secrets Scanning', 'Container Scanning', 'DevX', 'Skills Scanning & Registry'],
+  pick: 'AI Pentest',
+  pickText: 'Runs a full penetration test with hundreds of AI agents.',
+  award: 'IDC Innovator for autonomous penetration testing, 2026',
+  facts: [
+    ['One of seven', 'vendors in the IDC report'],
+    ['7 hours', 'for a full pentest, instead of 7 days'],
+    ['Y Combinator', 'Summer 2023 batch'],
   ],
-  products: [
-    { title: 'AI Pentest', text: 'Agents map the endpoints and auth flows, then split up by vulnerability class, attack in parallel and chain what they find. It tests both logged-in and anonymous paths and writes one report you can share.', tags: ['LLM agents', 'Attack chaining', 'Launch demo'], href: 'https://corgea.com/products/ai-pentest' },
-    { title: 'Skills Scanning & Registry', text: 'AI agents load third-party skills before they run. The scanner reads each skill first, and the registry keeps the ones that passed.', tags: ['Agent security', 'Registry', 'Demo video'] },
+  video: { id: 'wzvUiEr8I2c', title: 'Introducing AI Pentesting', text: 'The launch video, with my demo of a full pentest.' },
+  href: 'https://corgea.com/products/ai-pentest',
+};
+
+export const wiley = {
+  heading: 'Big projects I shipped at\u00a0Wiley',
+  lead: 'Four years in the Amman office, 2020 to 2024.',
+  // Tallest first.
+  projects: [
+    { name: 'Science.org', role: 'Lead engineer. 2.5 million readers a day.', src: '/shots/science.jpg', href: 'https://www.science.org' },
+    { name: 'PNAS', role: 'Lead developer.', src: '/shots/pnas.jpg', href: 'https://www.pnas.org' },
+    { name: 'ASM Journals', src: '/shots/asm.jpg' },
+    { name: 'Canadian Science Publishing', src: '/shots/csp.jpg' },
+  ],
+  extra: { text: 'Plus many other projects and internal optimizations. I also made the webpack builds 95% faster.', label: 'How I did it' },
+  manager: {
+    heading: 'Then I managed the\u00a0team',
+    text: 'Thirty-something engineers in Amman, 2022 to 2024. I hired and coached them, ran the interviews and the training sessions, and still shipped alongside them.',
+    cake: 'A cake from my team at Wiley',
+  },
+  photosHeading: 'The team in Amman',
+  photos: [
+    { src: '/story/wiley-team-office.webp', alt: 'The Wiley Amman engineering team in the office', caption: 'In the office' },
+    { src: '/story/wiley-team-event.webp', alt: 'The team at a Wiley event', caption: 'Team night out' },
   ],
 };
 
 export const before = {
   numeral: '02',
-  eyebrow: 'BEFORE · WILEY · 2017 TO 2024',
-  heading: 'Seven years at Wiley. Lead engineer, then engineering manager.',
+  eyebrow: 'BEFORE · WILEY · 2020 TO 2024',
+  heading: 'Four years at Wiley. Lead engineer, then engineering manager.',
   emphasis: 'manager.',
-  lead: 'I joined Wiley\'s Amman office as a front-end engineer, led the Science.org rebuild, and ended up running the engineering team behind some of the most-read scientific publishers on the web.',
+  lead: 'I joined Wiley\'s Amman office as a senior engineer, led the Science.org rebuild, and ended up running the engineering team behind some of the most-read scientific publishers on the web.',
   counter: { value: 2500000, label: 'daily readers on science.org alone', format: (n) => (n >= 1000000 ? (n / 1000000).toFixed(1) + 'M' : Math.round(n / 1000) + 'K') },
   facts: [
     { value: '95%', label: 'faster webpack builds' },
     { value: 'EM', label: 'engineering manager of the Amman team' },
-    { value: '7', label: 'years, one platform' },
+    { value: '4', label: 'years, one platform' },
   ],
   sites: [
     { title: 'Science.org', year: '2021', role: 'Lead engineer', text: 'The flagship rebuild, matched to the Figma files and shipped on time. 2.5 million people read it every day.', stack: ['Node', 'Java', 'Spring', 'TypeScript'], shot: { src: '/shots/science.jpg', url: 'science.org', href: 'https://www.science.org' } },
@@ -76,10 +87,11 @@ export const before = {
   ],
   more: { label: 'And on the same platform:', items: ['ASM Journals', 'Canadian Science Publishing', 'and a dozen more publishers'] },
   team: {
-    eyebrow: 'ENGINEERING MANAGEMENT',
-    heading: 'The best part was the team.',
-    emphasis: 'team.',
-    text: 'I hired and coached the Amman engineers who kept those journals online, and shipped alongside them. The cake says "Best manager & friend". I did not bake it, but I kept the plaque.',
+    label: 'Engineering manager, 2022 to 2024',
+    heading: 'I managed the thirty-something engineers behind the journals.',
+    text: 'I hired and coached the Amman engineers who kept Science.org, PNAS and the rest online. I ran the interviews and the training sessions, and I still shipped alongside them.',
+    quote: { text: 'Best manager & friend', by: 'Written on a cake by the team. I did not bake it, but I kept the plaque.' },
+    headcount: { solid: 30, faint: 6, caption: 'Thirty-something engineers, one dot each. The faint ones are the "something".' },
     photos: [
       { src: '/story/wiley-team-office.webp', alt: 'The Wiley Amman engineering team in the office', caption: 'The team, Wiley Amman', wide: true },
       { src: '/story/wiley-team-event.webp', alt: 'The team at a Wiley event', caption: 'Team night out' },
@@ -113,25 +125,62 @@ export const ventures = {
   emphasis: 'side.',
   lead: 'A podcast and four products, built in the evenings and on weekends.',
   podcast: {
-    eyebrow: 'CO-HOST · PODCAST',
-    heading: 'Bit wa Byte.',
-    emphasis: 'Byte.',
+    label: 'Arabic tech podcast. I co-host it.',
+    name: 'Bit wa Byte',
     arabic: 'بت وبايت',
-    text: 'An Arabic-language tech podcast I co-host, with episodes for people starting out and for people who have been at it for years. We record wherever the lighting is strangest.',
-    platforms: ['Apple Podcasts', 'Spotify', 'YouTube', 'Pocket Casts', 'RSS'],
-    site: { src: '/story/podcast-site.png', url: 'bit wa byte', alt: 'The Bit wa Byte podcast website' },
+    text: 'Episodes for people starting out and for people who have been at it for years. We record wherever the lighting is strangest.',
+    platforms: 'On Apple Podcasts, Spotify, YouTube, Pocket Casts and RSS.',
+    bits: { word: 'BIT WA BYTE', caption: 'The name, one byte at a time.' },
     photos: [
-      { src: '/story/podcast-cave.webp', alt: 'Recording an episode in a cave-like studio', caption: 'On set, take one' },
-      { src: '/story/podcast-neon.webp', alt: 'Recording an episode under neon lights', caption: 'On set, take two' },
+      { src: '/story/podcast-show.webp', alt: 'The Bit wa Byte podcast website, with both hosts', caption: 'The show\'s website' },
+      { src: '/story/podcast-neon.webp', alt: 'Recording an episode under neon lights', caption: 'On set, under the neon' },
+      { src: '/story/podcast-cave.webp', alt: 'Recording an episode in a cave-like studio', caption: 'On set, in the cave' },
     ],
   },
-  productsEyebrow: 'PRODUCTS',
   products: [
-    { eyebrow: 'FOUNDER · EARLY ACCESS', name: 'SpeakLens', emphasis: 'SpeakLens', text: 'Your meetings are your English lessons. A desktop app that listens to your real calls, no bot in the room, then shows what you were trying to say, the mistakes you repeat and how your level moves from one meeting to the next.', tags: ['Mac & Windows', 'Speech AI', 'CEFR tracking'], href: 'https://www.speaklens.si', site: { src: '/story/speaklens.jpg', url: 'speaklens.si', alt: 'The SpeakLens website: your meetings are your English lessons' } },
-    { eyebrow: 'FOUNDER · EARLY ACCESS', name: 'Open Mate', emphasis: 'Mate', text: 'Hire a team, not a chatbot. Five specialist AI helpers for training, meals, money, mood and trips. They remember what you tell them, keep count of what you log and check in on a schedule.', tags: ['iOS', 'Android', 'Web', 'AI agents'], href: 'https://openmate.si', site: { src: '/story/openmate.jpg', url: 'openmate.si', alt: 'The Open Mate website: hire a team, not a chatbot' } },
-    { eyebrow: 'CO-FOUNDER · BETA', name: 'Leasifier', emphasis: 'Leasifier', text: 'Renting in Jordan, without the phone calls. AI-ranked listings and a map search, then contracts signed online, rent collected online, tenant screening and legal representation included.', tags: ['Proptech', 'AI matching', 'Online payments'], href: 'https://leasifier.com', site: { src: '/story/leasifier.jpg', url: 'leasifier.com', alt: 'The Leasifier website' } },
-    { eyebrow: 'FOUNDER · LIVE', name: 'Nomad Quest', emphasis: 'Quest', text: 'Every country you have set foot in, stamped into a digital passport. Log a trip and it lights up gold on a 3D globe. You start as a Dreamer and work up to Atlas, with a leaderboard for settling arguments with friends.', tags: ['iOS', 'Android', '3D globe', 'Free'], href: 'https://nomadquest.app', site: { src: '/story/nomadquest.jpg', url: 'nomadquest.app', alt: 'The Nomad Quest website: your world, your story' } },
+    {
+      name: 'SpeakLens', status: 'My own product, in early access',
+      headline: 'Your meetings are your English lessons.',
+      text: 'A desktop app that listens to your real calls with no bot in the room. Afterwards it shows what you were trying to say, the mistakes you repeat and how your level moves from one meeting to the next.',
+      meta: 'For Mac and Windows. Tracks your level on the CEFR scale.',
+      cta: 'Visit SpeakLens', href: 'https://www.speaklens.si',
+      site: { src: '/story/speaklens.jpg', url: 'speaklens.si', alt: 'The SpeakLens website: your meetings are your English lessons' },
+      theme: { bg: '#0c0b1d', ink: '#f3f2fb', muted: '#aaa8c4', accent: '#93a4ff', onAccent: '#0c0b1d', line: 'rgba(243, 242, 251, 0.14)', raised: '#15142b' },
+    },
+    {
+      name: 'Open Mate', status: 'My own product, in early access',
+      headline: 'Hire a team, not a chatbot.',
+      text: 'Five specialist AI helpers for training, meals, money, mood and trips. They remember what you tell them, keep count of what you log and check in on a schedule.',
+      meta: 'For iOS, Android and the web.',
+      cta: 'Visit Open Mate', href: 'https://openmate.si',
+      site: { src: '/story/openmate.jpg', url: 'openmate.si', alt: 'The Open Mate website: hire a team, not a chatbot' },
+      theme: { bg: '#241710', ink: '#f6efe6', muted: '#b9aa9c', accent: '#e59a7b', onAccent: '#24120b', line: 'rgba(246, 239, 230, 0.14)', raised: '#2e1f17' },
+    },
+    {
+      name: 'Leasifier', status: 'Co-founded, in beta',
+      headline: 'Renting in Jordan, without the phone calls.',
+      text: 'AI-ranked listings and a map search for tenants. Contracts signed online, rent collected online, tenant screening and legal representation for landlords.',
+      meta: 'A rental platform for landlords and tenants in Jordan.',
+      cta: 'Visit Leasifier', href: 'https://leasifier.com',
+      site: { src: '/story/leasifier.jpg', url: 'leasifier.com', alt: 'The Leasifier website', align: 'center' },
+      theme: { bg: '#0c1d38', ink: '#f4f6fa', muted: '#a9b6cc', accent: '#ff7a75', onAccent: '#1a0706', line: 'rgba(244, 246, 250, 0.14)', raised: '#13284a' },
+    },
+    {
+      name: 'Nomad Quest', status: 'My own product, live on iOS and Android',
+      headline: 'Every country you have set foot in, stamped.',
+      text: 'Log a trip and it lights up gold on a 3D globe. You start as a Dreamer and work up to Atlas, with a leaderboard for settling arguments with friends.',
+      meta: 'Free on the App Store and Google Play.',
+      cta: 'Visit Nomad Quest', href: 'https://nomadquest.app',
+      site: { src: '/story/nomadquest.jpg', url: 'nomadquest.app', alt: 'The Nomad Quest website: your world, your story', align: 'center' },
+      theme: { bg: '#0a0907', ink: '#f7f3ea', muted: '#b0a898', accent: '#f5b83d', onAccent: '#1a1204', line: 'rgba(247, 243, 234, 0.14)', raised: '#15130f' },
+    },
   ],
+  speaking: {
+    heading: 'I also speak at\u00a0events',
+    text: 'In Amman or online, in English or Arabic.',
+    label: 'Invite me to speak', href: '/speaking/',
+    photo: { src: '/story/speaking.webp', small: '/story/speaking-small.webp', alt: 'Ibrahim on stage with a microphone, pointing at the audience' },
+  },
 };
 
 export const photos = {

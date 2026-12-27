@@ -1,12 +1,9 @@
-import React from 'react';
-import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
+import { mount } from './mount.jsx';
 import './styles/tokens.css';
 import './styles/components.css';
 import './styles/site.css';
+import './styles/corgea.css';
+import './styles/wiley.css';
 
-createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+mount(<App />);

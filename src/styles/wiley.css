@@ -1,0 +1,76 @@
+/* The Wiley slideshow (src/wiley.jsx). Stage, scenes, colours and big type come from corgea.css (.cg). */
+.wl {
+  & figure { margin: 0; }
+  & figcaption, & .wl-head p, & .wl-extra { color: var(--muted); font-size: 17px; }
+  & .wl-extra a { color: var(--ink); white-space: nowrap; }
+
+  /* Projects: a bar chart whose bars are the sites themselves */
+  & .wl-work { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  & .wl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; }
+  & .wl-head .cg-xl { font-size: clamp(38px, min(5vw, 9vh), 76px); }
+  & .wl-chart { --tall: calc(var(--view) - var(--dock) - 285px); display: grid; grid-template-columns: 5.4fr 3.6fr 2.5fr 2.1fr; gap: 16px; align-items: end; overflow: clip; border-bottom: 2px solid var(--accent); }
+  & .wl-chart li { transform: translateY(calc(102% - 102% * var(--t, 0))); }
+  & .wl-chart h3 { font: 400 clamp(20px, 1.9vw, 28px)/1.15 var(--display); letter-spacing: -.01em; }
+  & .wl-chart p { color: var(--muted); font-size: 16px; line-height: 1.35; margin-top: 4px; }
+  & .wl-chart img { width: 100%; height: calc(var(--tall) * (1 - .2 * var(--k))); margin-top: 12px; object-fit: cover; object-position: 0 0; border-radius: 10px 10px 0 0; }
+  & .wl-chart li:first-child img { object-position: 50% 0; }
+  & .wl-extra { padding-top: 14px; }
+  /* The shorter bars rise in front of the number. */
+  & .wl-work .cg-num { top: 11.5vh; font-size: clamp(150px, min(23vw, 44vh), 420px); }
+  & .wl-head, & .wl-chart, & .wl-extra { position: relative; }
+
+  /* The cake starts in the middle and moves right as the text arrives */
+  & .wl-boss { --gap: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: center; }
+  & .wl-say { opacity: var(--t, 0); transform: translateY(calc(24px - 24px * var(--t, 0))); }
+  & .wl-say .cg-xl { font-size: clamp(44px, min(6.2vw, 12vh), 100px); }
+  & .wl-cake { --far: calc(1 - var(--m, 0)); justify-self: stretch; transform: translateX(calc(var(--far) * (-50% - var(--gap) / 2))); }
+  & .wl-cake div { position: relative; width: min(100%, calc(var(--view) - var(--dock) - 110px)); margin-inline: auto; }
+  & .wl-cake div::before { content: ""; position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 42%, transparent) 58%, transparent); }
+  & .wl-cake img { position: relative; width: 100%; height: auto; }
+  /* Dark everywhere but the icing; it lifts again as the cake moves over. */
+  & .wl-cake .wl-shade { position: absolute; inset: 0; opacity: calc(var(--t, 0) * var(--far)); }
+  & .wl-cake figcaption { margin-top: 18px; text-align: center; opacity: var(--t, 0); }
+
+  & .wl-team { --wide: min(calc((var(--view) - var(--dock) - 90px) * 4 / 3), 57%); display: grid; grid-template-columns: var(--wide) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 24px 32px; align-content: center; }
+  & .wl-team h2 { grid-column: 2; align-self: end; font: 400 clamp(34px, 4vw, 64px)/1.02 var(--display); letter-spacing: -.02em; opacity: var(--t, 0); }
+  & .wl-team figure { opacity: var(--t, 0); transform: translateY(calc(22vh - 22vh * var(--t, 0))); }
+  & .wl-team h2 + figure { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+  & .wl-team figure:last-child { grid-column: 2; align-self: end; }
+  & .wl-team button { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; }
+  & .wl-team img { width: 100%; height: auto; }
+  & .wl-team figcaption { margin-top: 10px; }
+
+  @media (max-width: 900px) and (orientation: portrait) {
+    & .wl-head { display: block; }
+    & .wl-work .cg-num { top: auto; bottom: calc(var(--dock) + 84px); font-size: 108px; }
+    /* The bars lie down */
+    & .wl-chart { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; margin-top: 18px; border: 0; }
+    & .wl-chart li { width: calc(100% - 13% * var(--k)); transform: translateX(calc(-104% + 104% * var(--t, 0))); }
+    & .wl-chart img, & .wl-chart li:first-child img { height: calc((var(--view) - 540px) / 4); margin-top: 8px; border-radius: 0 8px 8px 0; }
+    & .wl-chart h3 { white-space: nowrap; }
+    & .wl-chart p { margin-top: 5px; }
+    & .wl-head p { margin-top: 8px; }
+    & .wl-boss { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 20px; }
+    & .wl-cake { transform: translateY(calc(var(--far) * -16svh)); }
+    & .wl-cake div { width: min(86%, calc(var(--view) - 480px)); }
+    & .wl-team { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 16px; }
+    & .wl-team h2, & .wl-team h2 + figure, & .wl-team figure:last-child { grid-column: 1; grid-row: auto; }
+    & .wl-team figure { width: min(100%, calc((var(--view) - 270px) / 2 * 4 / 3)); }
+  }
+  @media (max-width: 900px) and (max-height: 740px) and (orientation: portrait) {
+    & .wl-head p, & .wl-extra { display: none; }
+    & .wl-work .cg-num { bottom: calc(var(--dock) + 4px); font-size: 92px; }
+    & .wl-chart img, & .wl-chart li:first-child img { height: calc((var(--view) - 420px) / 4); }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    & .wl-team { grid-template-columns: repeat(2, minmax(0, calc((var(--view) - var(--dock) - 60px) * 4 / 3))); justify-content: center; }
+    & .wl-team h2 { display: none; }
+    & .wl-team h2 + figure, & .wl-team figure:last-child { grid-row: 1; }
+    & .wl-chart { --tall: calc(var(--view) - var(--dock) - 160px); }
+    & .wl-chart h3 { font-size: 16px; }
+    & .wl-chart p, & .wl-extra { display: none; }
+    & .wl-say .cg-xl { font-size: 36px; }
+    & .wl-cake div { width: calc(var(--view) - var(--dock) - 70px); }
+  }
+  @media (prefers-reduced-motion: reduce) { & .wl-cake .wl-shade { opacity: 0; } }
+}

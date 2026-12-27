@@ -25,6 +25,7 @@ export function useScrollProgress(anchor = 0.6) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (reducedMotion()) setSeen(true);
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -40,7 +41,7 @@ export function useScrollProgress(anchor = 0.6) {
     window.addEventListener('resize', onScroll);
     return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); };
   }, [anchor]);
-  return [ref, prog, seen || reducedMotion()];
+  return [ref, prog, seen];
 }
 
 /* Which section id is nearest the viewport centre. */
@@ -82,17 +83,22 @@ export function useScrolledPast(px = 400) {
   return past;
 }
 
-/* Theme: "paper" | "night", persisted. */
+const THEME_COLOR = { night: '#0f0e0c', paper: '#f6f3ee' };
+const paintBar = (theme) => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
+
+/* Theme: "paper" | "night", persisted. The inline script in the HTML sets the saved theme before the first paint;
+   here it is read after mounting, so the first render matches the prerendered HTML. */
 export function useTheme() {
-  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'night');
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    document.documentElement.classList.add('is-theming');
-    const id = setTimeout(() => document.documentElement.classList.remove('is-theming'), 300);
-    try { localStorage.setItem('rh-theme', theme); } catch (e) { /* private mode */ }
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'night' ? '#0f0e0c' : '#f6f3ee');
-    return () => clearTimeout(id);
-  }, [theme]);
-  return [theme, () => setTheme((t) => (t === 'night' ? 'paper' : 'night'))];
+  const [theme, setTheme] = useState('night');
+  useEffect(() => { const saved = document.documentElement.dataset.theme || 'night'; setTheme(saved); paintBar(saved); }, []);
+  const toggle = () => {
+    const next = theme === 'night' ? 'paper' : 'night', root = document.documentElement;
+    setTheme(next);
+    root.dataset.theme = next;
+    root.classList.add('is-theming');
+    setTimeout(() => root.classList.remove('is-theming'), 300);
+    paintBar(next);
+    try { localStorage.setItem('rh-theme', next); } catch (e) { /* private mode */ }
+  };
+  return [theme, toggle];
 }
