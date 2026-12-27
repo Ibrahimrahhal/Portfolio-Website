@@ -1,3 +1,5 @@
-# https://www.robotstxt.org/robotstxt.html
+# Search engines and AI assistants are welcome.
 User-agent: *
-Disallow:
+Allow: /
+
+Sitemap: https://www.rahhalesta.com/sitemap.xml

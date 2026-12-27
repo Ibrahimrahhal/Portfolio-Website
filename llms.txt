@@ -1,0 +1,71 @@
+# Ibrahim Rahhal
+
+> Ibrahim Rahhal is a founding engineer at Corgea, a Y Combinator-backed application security company, where he built the AI pentester: hundreds of agents that map an application, attack it in parallel and write the report. Before Corgea he was at Wiley in Amman from 2020 to 2024, first as lead engineer on the Science.org rebuild and then as engineering manager of the thirty-something engineers behind Science.org, PNAS and other journals. He co-hosts Bit wa Byte, an Arabic-language tech podcast, and builds products on the side, including SpeakLens, Open Mate, Leasifier and Nomad Quest.
+
+Website: https://www.rahhalesta.com/
+
+## Facts
+
+- Based in: Amman, Jordan
+- Languages: Arabic and English
+- Topics: AI agents, application security, front-end platforms and engineering management
+- Formats: Talk, panel, fireside chat, podcast guest
+- Where: In person in Amman, online anywhere. Other cities, ask.
+- Studied at: University of Jordan
+
+## Now: founding engineer at Corgea (2024 to today)
+
+Corgea is an AI cybersecurity startup that finds and fixes security problems in code. These are the products I've built and maintained there.
+
+- Products: AI SAST, AI Pentest, Dependency Scanning, Secrets Scanning, Container Scanning, DevX, Skills Scanning & Registry
+- [AI Pentest](https://corgea.com/products/ai-pentest): Runs a full penetration test with hundreds of AI agents. IDC Innovator for autonomous penetration testing, 2026.
+- [Introducing AI Pentesting](https://www.youtube.com/watch?v=wzvUiEr8I2c): The launch video, with my demo of a full pentest.
+
+## Before: Wiley, Amman (2020 to 2024)
+
+- [Science.org](https://www.science.org): Lead engineer. 2.5 million readers a day.
+- [PNAS](https://www.pnas.org): Lead developer.
+- ASM Journals
+- Canadian Science Publishing
+- Engineering manager: Thirty-something engineers in Amman, 2022 to 2024. I hired and coached them, ran the interviews and the training sessions, and still shipped alongside them.
+
+## Products and podcast
+
+- [SpeakLens](https://www.speaklens.si): My own product, in early access. A desktop app that listens to your real calls with no bot in the room. Afterwards it shows what you were trying to say, the mistakes you repeat and how your level moves from one meeting to the next.
+- [Open Mate](https://openmate.si): My own product, in early access. Five specialist AI helpers for training, meals, money, mood and trips. They remember what you tell them, keep count of what you log and check in on a schedule.
+- [Leasifier](https://leasifier.com): Co-founded, in beta. AI-ranked listings and a map search for tenants. Contracts signed online, rent collected online, tenant screening and legal representation for landlords.
+- [Nomad Quest](https://nomadquest.app): My own product, live on iOS and Android. Log a trip and it lights up gold on a 3D globe. You start as a Dreamer and work up to Atlas, with a leaderboard for settling arguments with friends.
+- Bit wa Byte (بت وبايت): Arabic tech podcast. I co-host it. On Apple Podcasts, Spotify, YouTube, Pocket Casts and RSS.
+
+## Speaking
+
+- [Invite Ibrahim to speak](https://www.rahhalesta.com/speaking/): Based in Amman, Jordan. In person or online, in English or Arabic.
+
+## Articles
+
+- [The software engineer's survival guide to 2025's competitive job market](https://medium.com/@ibrahim.rahhal/the-software-engineers-survival-guide-to-2025-s-competitive-job-market-993748f3ee1e): AI is changing engineering jobs. What to learn so you stay useful, from the tools to the soft skills. (Jan 2025)
+- [ReactJS: beginner to senior-level developer, part 1](https://medium.com/@ibrahim.rahhal/reactjs-beginner-to-senior-level-developer-part-1-getting-started-32948b762e28): What React gives you and what it costs, plus the idea it is built on: keep state and view in sync. (Dec 2024)
+- [This could have been an email](https://medium.com/@ibrahim.rahhal/this-could-have-been-an-email-4d417e74a9ee): How to spot the meeting that should not exist, and how to decline it without making enemies. (Dec 2024)
+- [Ninja your way to the top: 7 tips I wish I knew for your tech career](https://medium.com/@ibrahim.rahhal/ninja-your-way-to-the-top-10-tips-i-wish-i-knew-for-crushing-it-in-your-tech-career-4960b7d58b44): Prioritise impact, build soft skills, switch jobs on purpose, take initiative, ship in the open. (Mar 2023)
+- [Speeding up webpack: our story of 95% faster builds](https://medium.com/@ibrahim.rahhal/speeding-up-webpack-build-times-our-success-story-of-95-faster-builds-55a4742d6ad3): Cache the dependencies and parallelise across CPU cores. Our builds got 95% faster. (Mar 2023)
+- [Why algorithms are equally important for front-end engineers](https://medium.com/@ibrahim.rahhal/why-algorithms-are-equally-important-for-front-end-engineers-10938a2aa568): Where data structures and algorithms turned up in real front-end projects, and what to study. (Jan 2023)
+- [Unleashing the power of JavaScript ASTs](https://medium.com/@ibrahim.rahhal/unleashing-the-power-of-javascript-asts-fb727d9fe34f): What an abstract syntax tree is, and how it powers Babel plugins, ESLint rules and codemods. (Jan 2023)
+- [The complete webpack guide for beginners](https://medium.com/@ibrahim.rahhal/the-complete-webpack-guide-for-beginners-9a15838bc6d3): Loaders, plugins and a first config file, explained from zero. (Jan 2023)
+
+## Open source
+
+- [react-image-curves-editor](https://www.npmjs.com/package/react-image-curves-editor): Photoshop-style curves and levels for images, as React components.
+- [babel-plugin-minify-mangle-names](https://www.npmjs.com/package/babel-plugin-minify-mangle-names): A fork that mangles JSX variable names too.
+- [jordan-cities-geojson](https://www.npmjs.com/package/jordan-cities-geojson): GeoJSON for every city in Jordan.
+- [inject-global-sass](https://www.npmjs.com/package/inject-global-sass): Inject Sass files globally into every loaded stylesheet.
+- [webpack-file-inherit](https://www.npmjs.com/package/webpack-file-inherit): Extend any file and override one block, like Pug extends.
+- [webpack-extend-json](https://www.npmjs.com/package/webpack-extend-json): A loader that lets JSON files extend each other.
+- [css-lens](https://github.com/IbrahimRahhal): A model that spots sites with their CSS missing, from a screenshot.
+- [broken-sites-screenshots-dataset](https://github.com/IbrahimRahhal): 20K labelled screenshots of broken and working sites.
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/ibrahim-rahhal)
+- [GitHub](https://github.com/IbrahimRahhal)
+- [npm](https://www.npmjs.com/~ibrahim.rahhal)
+- [Medium](https://medium.com/@ibrahim.rahhal)
