@@ -1,127 +1,32 @@
-import { useEffect } from 'react';
-import { Arrow, Button, ChapterHeading, Chip, Commit, Marquee, cx } from './components/index.jsx';
-import { Counter, Magnetic, Scanner, SectionHead, Showcase, VideoEmbed, useLightbox } from './components/cinematic.jsx';
+import { useEffect, useRef, useState } from 'react';
+import { Arrow, Button, ChapterHeading, Chip, Commit, Marquee, cx, reducedMotion } from './components/index.jsx';
+import { Counter, Magnetic, Scanner, SectionHead, Showcase, useLightbox } from './components/cinematic.jsx';
+import { Reveal } from './components/shared.jsx';
 import { useReveal } from './hooks.js';
-import { before, code, contact, hero, links, marquee, notes, now, photos, shift, ventures } from './content.js';
-
-/* Reveal: rises its content in once in view. */
-function Reveal({ children, delay = 0, className, as: As = 'div' }) {
-  const [ref, on] = useReveal();
-  return (
-    <As ref={ref} className={cx('rv', on && 'is-on', className)} style={{ transitionDelay: `${delay}ms` }}>
-      {children}
-    </As>
-  );
-}
+import { code, contact, hero, links, marquee, notes, photos, shift, ventures } from './content.js';
 
 export function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <Scanner avoid=".hero__inner .rh-ch, .hero__line, .hero__actions" />
+      <Scanner avoid=".hero__inner .rh-ch, .hero__line, .hero__actions, .hero__stage" />
       <div className="hero__inner">
-        <ChapterHeading as="h1" id="hero-title" size="xl" eyebrow={hero.eyebrow} emphasis={hero.emphasis}>
-          {hero.name}
-        </ChapterHeading>
-        <Reveal className="hero__line" delay={500}>
-          <p className="lead">{hero.line}</p>
-          <p className="hero__also caption">{hero.also}</p>
-        </Reveal>
-        <Reveal className="hero__actions" delay={700}>
-          <Magnetic><Button href={hero.primary.href}>{hero.primary.label}</Button></Magnetic>
-          <Magnetic><Button variant="ghost" href={hero.secondary.href}>{hero.secondary.label}</Button></Magnetic>
-        </Reveal>
+        <div className="hero__copy">
+          <ChapterHeading as="h1" id="hero-title" size="xl" eyebrow={hero.eyebrow} emphasis={hero.emphasis}>
+            {hero.name}
+          </ChapterHeading>
+          <Reveal className="hero__line" delay={500}>
+            <p className="lead">{hero.line}</p>
+          </Reveal>
+          <Reveal className="hero__actions" delay={700}>
+            <Magnetic><Button href={hero.primary.href}>{hero.primary.label}</Button></Magnetic>
+            <Magnetic><Button variant="ghost" href={hero.secondary.href}>{hero.secondary.label}</Button></Magnetic>
+          </Reveal>
+        </div>
+        <img className="hero__stage" src="/pixel/stage.webp" width="736" height="1208" fetchpriority="high" alt="Pixel picture of Ibrahim speaking on stage, holding a microphone and pointing over his shoulder" />
       </div>
       <div className="hero__proof">
         <Marquee items={marquee} speed={56} />
       </div>
-      <a className="hero__scroll caption" href="#now" aria-label="Scroll to the work"><span /></a>
-    </section>
-  );
-}
-
-function Stats({ items }) {
-  return (
-    <ul className="stats">
-      {items.map((s, i) => (
-        <Reveal as="li" key={s.label} delay={i * 100} className="stat">
-          <span className="stat__value display-lg">{s.node || s.value}</span>
-          <span className="stat__label caption">{s.label}</span>
-        </Reveal>
-      ))}
-    </ul>
-  );
-}
-
-export function Now() {
-  return (
-    <section className="sec sec--now" id="now" aria-labelledby="now-title">
-      <SectionHead id="now-title" numeral={now.numeral} eyebrow={now.eyebrow} emphasis={now.emphasis} lead={now.lead}>{now.heading}</SectionHead>
-      <Showcase className="show--wide" {...now.shot} alt="Corgea Pentest Agents: a live run with 3,707 tool calls and 26 findings, showing the agent tree and a validation agent's task" />
-      <div className="launch">
-        <VideoEmbed id={now.video.id} title={now.video.title} />
-        <Reveal className="launch__text" delay={150}>
-          <p className="rh-eyebrow">{now.video.eyebrow}</p>
-          <ChapterHeading as="h3" size="md" emphasis={now.video.emphasis} reveal>{now.video.heading}</ChapterHeading>
-          <p className="body">{now.video.text}</p>
-          <Magnetic><Button variant="ghost" href={now.video.href} target="_blank" rel="noreferrer">Watch on YouTube</Button></Magnetic>
-        </Reveal>
-      </div>
-      <Stats items={now.stats} />
-      <div className="products">
-        {now.products.map((p, i) => (
-          <Reveal key={p.title} delay={i * 120} className="product">
-            <h3 className="display-md">{p.href ? <a className="product__link" href={p.href} target="_blank" rel="noreferrer">{p.title}</a> : p.title}</h3>
-            <p className="body">{p.text}</p>
-            <div className="tags">{p.tags.map((t) => <Chip key={t} tone={i === 0 ? 'petra' : undefined}>{t}</Chip>)}</div>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export function Before() {
-  const c = before.counter;
-  const t = before.team;
-  const lb = useLightbox(t.photos);
-  return (
-    <section className="sec sec--before" id="before" aria-labelledby="before-title">
-      <SectionHead id="before-title" numeral={before.numeral} eyebrow={before.eyebrow} emphasis={before.emphasis} lead={before.lead}>{before.heading}</SectionHead>
-      <div className="bignum">
-        <Counter className="bignum__value" value={c.value} format={c.format} />
-        <span className="bignum__label lead">{c.label}</span>
-      </div>
-      <Stats items={before.facts} />
-      <div className="sites">
-        {before.sites.map((s, i) => (
-          <article key={s.title} className={cx('site', i % 2 && 'site--flip')}>
-            <Showcase {...s.shot} alt={`${s.title} home page`} depth={36} />
-            <Reveal className="site__text" delay={120}>
-              <p className="rh-eyebrow">{s.role} · {s.year}</p>
-              <h3 className="display-lg">{s.title}</h3>
-              <p className="body">{s.text}</p>
-              <div className="tags">{s.stack.map((x) => <Chip key={x}>{x}</Chip>)}</div>
-            </Reveal>
-          </article>
-        ))}
-      </div>
-      <Reveal className="more">
-        <span className="caption">{before.more.label}</span>
-        <div className="tags">{before.more.items.map((x) => <Chip key={x}>{x}</Chip>)}</div>
-      </Reveal>
-      <div className="team">
-        <Reveal className="team__text">
-          <p className="rh-eyebrow">{t.eyebrow}</p>
-          <ChapterHeading as="h3" emphasis={t.emphasis} reveal>{t.heading}</ChapterHeading>
-          <p className="body">{t.text}</p>
-        </Reveal>
-        <div className="team__grid">
-          {t.photos.map((p, i) => (
-            <Showcase key={p.src} className={cx('team__photo', p.wide && 'team__photo--wide')} src={p.src} alt={p.alt} caption={p.caption} chrome={false} depth={20 + i * 8} align="center" onClick={() => lb.open(i)} />
-          ))}
-        </div>
-      </div>
-      {lb.node}
     </section>
   );
 }
@@ -133,7 +38,7 @@ export function Shift() {
       <div className="shift__inner">
         <p className="rh-eyebrow">{shift.eyebrow}</p>
         <h2 id="shift-title" ref={ref} className={cx('shift__title', on && 'is-on')}>
-          <span className="shift__from display-xl"><span className="shift__strike">{shift.from}</span></span>
+          <span className="shift__from display-xl"><span className="shift__strike">{shift.from}</span><span className="sr-only"> to </span></span>
           <span className="shift__to display-xl">{shift.to}</span>
         </h2>
         <div className="shift__grid">
@@ -155,47 +60,153 @@ export function Shift() {
   );
 }
 
-export function Ventures() {
-  const p = ventures.podcast;
-  const lb = useLightbox(p.photos);
+/* The short version: company, role and dates, like a LinkedIn list. Sits under the story. */
+/* Band: one product in its own colours. The background behind it belongs to <Bands>, which blends it. */
+function Band({ product: pr, flip }) {
+  const t = pr.theme;
+  const style = { '--band-ink': t.ink, '--band-muted': t.muted, '--band-accent': t.accent, '--band-on-accent': t.onAccent, '--band-line': t.line, '--band-raised': t.raised };
   return (
-    <section className="sec sec--ventures" id="ventures" aria-labelledby="ventures-title">
-      <SectionHead id="ventures-title" numeral={ventures.numeral} eyebrow={ventures.eyebrow} emphasis={ventures.emphasis}>{ventures.heading}</SectionHead>
-      <article className="venture">
-        <Showcase className="venture__site" src={p.site.src} alt={p.site.alt} url={p.site.url} depth={36} />
-        <Reveal className="venture__text" delay={120}>
-          <p className="rh-eyebrow">{p.eyebrow}</p>
-          <h3 className="display-lg">
-            <ChapterHeading as="span" emphasis={p.emphasis} reveal>{p.heading}</ChapterHeading>
-            <span className="venture__arabic" lang="ar" dir="rtl">{p.arabic}</span>
-          </h3>
-          <p className="body">{p.text}</p>
-          <div className="tags">{p.platforms.map((x) => <Chip key={x}>{x}</Chip>)}</div>
+    <article className={cx('band', flip && 'band--flip')} style={style}>
+      <div className="band__inner">
+        <Reveal className="band__text">
+          <h3 className="band__name">{pr.name}</h3>
+          <p className="band__status">{pr.status}</p>
+          <p className="band__headline">{pr.headline}</p>
+          <p className="band__body">{pr.text}</p>
+          <div className="band__actions">
+            <Button href={pr.href} target="_blank" rel="noreferrer" arrow={false}>{pr.cta}<span className="sr-only"> (opens in a new tab)</span></Button>
+          </div>
+          <p className="band__meta">{pr.meta}</p>
         </Reveal>
-        <div className="venture__photos">
-          {p.photos.map((ph, i) => (
-            <Showcase key={ph.src} src={ph.src} alt={ph.alt} caption={ph.caption} chrome={false} depth={24 + i * 12} align="center" onClick={() => lb.open(i)} />
+        <span className="band__glow" aria-hidden="true" />
+        <Showcase className="band__shot" src={pr.site.src} alt={pr.site.alt} url={pr.site.url} href={pr.href} chrome="bar" depth={20} align={pr.site.align} />
+      </div>
+    </article>
+  );
+}
+
+const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
+/* Bands: one continuous backdrop for all products. Its colour follows the scroll position, mixing from one
+   product's colour to the next, so there is no hard line between them. */
+function Bands({ products }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const wrap = ref.current;
+    if (!wrap) return;
+    const colours = products.map((pr) => hexToRgb(pr.theme.bg));
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const mid = (window.innerHeight || 800) / 2;
+      const centres = Array.from(wrap.querySelectorAll('.band')).map((el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; });
+      let i = 0;
+      while (i < centres.length - 2 && centres[i + 1] < mid) i += 1;
+      const span = centres[i + 1] - centres[i];
+      const t = span > 0 ? Math.max(0, Math.min(1, (mid - centres[i]) / span)) : 0;
+      // Hold each colour while its product is centred, and mix across the middle half of the gap.
+      const k = Math.max(0, Math.min(1, (t - 0.25) / 0.5));
+      const e = k * k * (3 - 2 * k);
+      const [a, b] = [colours[i], colours[i + 1] || colours[i]];
+      wrap.style.setProperty('--bands-bg', `rgb(${a.map((v, n) => Math.round(v + (b[n] - v) * e)).join(' ')})`);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, [products]);
+  return (
+    <div className="bands" ref={ref} style={{ '--bands-first': products[0].theme.bg }}>
+      {products.map((pr, i) => <Band key={pr.name} product={pr} flip={i % 2 === 1} />)}
+    </div>
+  );
+}
+
+/* Eight lights are one byte. They spell the podcast's name, one letter at a time, while the block is on screen. */
+function ByteLights({ word, caption }) {
+  const ref = useRef(null);
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reducedMotion()) return;
+    let timer = 0;
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) timer = setInterval(() => setI((n) => (n + 1) % word.length), 1100);
+    }, { threshold: 0.5 });
+    io.observe(el);
+    return () => { io.disconnect(); clearInterval(timer); };
+  }, [word]);
+  const ch = word[i];
+  const bits = ch.charCodeAt(0).toString(2).padStart(8, '0');
+  return (
+    <div className="byte" ref={ref}>
+      <div className="byte__lights" role="img" aria-label="Eight lights spelling the podcast name in binary, one letter at a time">
+        {bits.split('').map((b, k) => <i key={k} className={b === '1' ? 'is-on' : undefined} />)}
+      </div>
+      <p className="byte__read" aria-hidden="true"><span>{bits}</span><b>{ch === ' ' ? 'space' : ch}</b></p>
+      <p className="byte__caption">{caption}</p>
+    </div>
+  );
+}
+
+function Studio({ podcast: p }) {
+  const lb = useLightbox(p.photos);
+  const [main, ...rest] = p.photos;
+  return (
+    <section className="studio" aria-labelledby="studio-title">
+      <div className="studio__wrap">
+        <div className="studio__inner">
+          <div className="studio__text">
+            <p className="studio__label">{p.label}</p>
+            <h3 id="studio-title" className="studio__title">
+              <Reveal as="span" className="studio__neon" lang="ar" dir="rtl">{p.arabic}</Reveal>
+              <span className="studio__latin">{p.name}</span>
+            </h3>
+            <p className="studio__body">{p.text}</p>
+            <ByteLights word={p.bits.word} caption={p.bits.caption} />
+            <p className="studio__where">{p.platforms}</p>
+          </div>
+          <span className="studio__glow" aria-hidden="true" />
+          <Showcase className="studio__shot" src={main.src} alt={main.alt} url={p.name} chrome="bar" depth={0} align="top" onClick={() => lb.open(0)} />
+        </div>
+        <div className="studio__more">
+          {rest.map((ph, i) => (
+            <Showcase key={ph.src} src={ph.src} alt={ph.alt} caption={ph.caption} chrome={false} depth={16} align="center" onClick={() => lb.open(i + 1)} />
           ))}
         </div>
-      </article>
-      {lb.node}
-      <div className="products-head">
-        <p className="rh-eyebrow">{ventures.productsEyebrow}</p>
       </div>
-      <ul className="prods">
-        {ventures.products.map((pr, i) => (
-          <Reveal as="li" key={pr.name} delay={i * 120} className="prod">
-            <Showcase className="prod__site" src={pr.site.src} alt={pr.site.alt} url={pr.site.url} href={pr.href} depth={24} />
-            <div className="prod__text">
-              <p className="rh-eyebrow">{pr.eyebrow}</p>
-              <h3 className="display-md"><a className="product__link" href={pr.href} target="_blank" rel="noreferrer">{pr.name}</a></h3>
-              <p className="body-sm">{pr.text}</p>
-              <div className="tags">{pr.tags.map((x) => <Chip key={x}>{x}</Chip>)}</div>
-            </div>
-          </Reveal>
-        ))}
-      </ul>
+      {lb.node}
     </section>
+  );
+}
+
+function Stage({ speaking: sp }) {
+  return (
+    <section className="stage" id="speak" aria-labelledby="stage-title">
+      <div className="stage__in">
+        <img className="stage__img" src={sp.photo.src} srcSet={`${sp.photo.small} 1300w, ${sp.photo.src} 2400w`} sizes="(max-width: 760px) 210vw, 100vw" alt={sp.photo.alt} width="2400" height="1432" loading="lazy" decoding="async" />
+        <Reveal className="stage__text">
+          <h2 id="stage-title" className="display-xl">{sp.heading}</h2>
+          <p className="lead">{sp.text}</p>
+          <Button href={sp.href} arrow={false}>{sp.label}</Button>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function Ventures() {
+  return (
+    <div id="ventures">
+      <section className="sec sec--ventures" aria-labelledby="ventures-title">
+        <SectionHead id="ventures-title" numeral={ventures.numeral} eyebrow={ventures.eyebrow} emphasis={ventures.emphasis} lead={ventures.lead}>{ventures.heading}</SectionHead>
+      </section>
+      <Studio podcast={ventures.podcast} />
+      <Bands products={ventures.products} />
+      <Stage speaking={ventures.speaking} />
+    </div>
   );
 }
 
@@ -279,12 +290,12 @@ export function Contact() {
     <section className="sec sec--contact" id="contact" aria-labelledby="contact-title">
       <ChapterHeading id="contact-title" size="xl" emphasis={contact.emphasis} lead={contact.lead} reveal>{contact.heading}</ChapterHeading>
       <Reveal className="contact__actions" delay={200}>
-        <Magnetic><Button href={links.email} arrow={false}>Email me</Button></Magnetic>
-        <Magnetic><Button variant="ghost" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</Button></Magnetic>
+        <Magnetic><Button href={links.linkedin} target="_blank" rel="noreferrer" arrow={false}>Message me on LinkedIn</Button></Magnetic>
         <Magnetic><Button variant="ghost" href={links.github} target="_blank" rel="noreferrer">GitHub</Button></Magnetic>
+        <Magnetic><Button variant="ghost" href="/speaking/">Invite me to speak</Button></Magnetic>
       </Reveal>
       <footer className="footer">
-        <span className="caption">Ibrahim Rahhal · Amman, Jordan · {new Date().getFullYear()}</span>
+        <span className="caption">Ibrahim Rahhal · Amman, Jordan · <span suppressHydrationWarning>{new Date().getFullYear()}</span></span>
         <span className="caption">Set in Fraunces, Hanken Grotesk and JetBrains Mono.</span>
       </footer>
     </section>

@@ -193,8 +193,8 @@ export function Showcase({ src, alt = '', url, href, className, depth = 48, alig
       onClick={clickable ? onClick : undefined} onKeyDown={onKey}
     >
       {chrome ? (
-        <div className="show__chrome" aria-hidden="true">
-          <span /><span /><span />
+        <div className={cx('show__chrome', chrome === 'bar' && 'show__chrome--bar')} aria-hidden="true">
+          {chrome === 'bar' ? null : <><span /><span /><span /></>}
           {url ? <span className="show__url">{url}</span> : null}
         </div>
       ) : null}
